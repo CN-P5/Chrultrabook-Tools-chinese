@@ -12,12 +12,16 @@ pub async fn new_window(
     let window_exists = windows.get(label);
     match window_exists {
         None => {
+            // 尝试恢复已保存的窗口大小，失败则用传入的默认值
+            let (w, h) = crate::window_geometry::load_geometry(label)
+                .unwrap_or((width, height));
+
             tauri::WebviewWindowBuilder::new(
                 handle,
                 label, //the unique window label
                 tauri::WebviewUrl::App(angular_path.parse().unwrap()),
             )
-            .inner_size(width, height)
+            .inner_size(w, h)
             .title(&label.replace("-", " "))
             .resizable(resizeable)
             .maximizable(resizeable)

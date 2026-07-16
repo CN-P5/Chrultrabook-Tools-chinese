@@ -11,6 +11,7 @@ mod open_window;
 mod save_to_files;
 mod save_to_local;
 mod temps;
+mod window_geometry;
 
 //external crates
 use std::fs;
@@ -36,6 +37,7 @@ async fn open_window(
     if window_open {
         window.get_webview_window(name).unwrap().show().unwrap();
     } else {
+        window_geometry::mark_created(name);
         open_window::new_window(&handle, name, name, width, height, true).await;
         #[cfg(windows)]
         {
@@ -355,6 +357,7 @@ fn reset(handle: tauri::AppHandle) {
     let _ = local_storage("remove", "profiles", "");
     let _ = local_storage("remove", "app_boot", "");
     let _ = local_storage("remove", "rgb", "");
+    window_geometry::clear_all();
     autostart(handle.clone(), false);
 
     handle.restart();
@@ -426,6 +429,9 @@ fn main() {
                 let window = app.get_webview_window("main").unwrap();
                 window.hide().unwrap();
             }
+
+            // 新窗口创建标记冷却期（跳过前端初始 resize setSize 产生的保存）
+            window_geometry::mark_created("main");
 
             let img = IconMenuItemBuilder::new("Chrultrabook 工具")
                 .id("app")
@@ -512,6 +518,17 @@ fn main() {
                     }
                 } else {
                     let _ = window.close();
+                }
+            }
+            // 窗口大小变化时记住几何信息（冷却期+节流过滤前端初始 resize）
+            if let tauri::WindowEvent::Resized(size) = event {
+                let label = window.label();
+                if window_geometry::should_save(label) {
+                    window_geometry::save_geometry(
+                        label,
+                        size.width as f64,
+                        size.height as f64,
+                    );
                 }
             }
         })
