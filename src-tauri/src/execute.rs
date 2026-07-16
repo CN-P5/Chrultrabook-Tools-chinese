@@ -125,8 +125,10 @@ pub fn execute_relay(
     program = match wanted_program {
         #[cfg(not(windows))]
         "ectool" => ECTOOL,
+        #[cfg(not(windows))]
         "cbmem" => CBMEM,
         "wmic" | "cat" => GETSYSINFO,
+        #[cfg(not(windows))]
         "keyboard" => KEYBOARD,
         _ => "echo",
     };
