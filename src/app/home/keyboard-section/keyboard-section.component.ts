@@ -45,6 +45,8 @@ export class KeyboardSectionComponent implements OnInit {
   disabled_class: string = "";
   extension: string = "";
   zoom: number = 1;
+  private backlight_watch_interval: any = null;
+  private backlight_target: number = -1; // -1 表示未设置过亮度
 
   // customProfiles: SavedProfile | undefined;
   // private profile: SavedProfile | null = null;
@@ -295,10 +297,48 @@ export class KeyboardSectionComponent implements OnInit {
 
   update_percentage(event: MouseEvent) {
     this.backlight_percentage = (event.target as HTMLInputElement).value;
+    this.backlight_target = Number(this.backlight_percentage);
     invoke("execute", {
       program: "ectool",
-      arguments: ["pwmsetkblight", this.backlight_percentage],
+      arguments: ["pwmsetkblight", this.backlight_target.toString()],
       reply: false,
     });
+    // 启动守护轮询：每秒检测一次实际亮度，不一致则置回目标值
+    this.start_backlight_watch();
+  }
+
+  private start_backlight_watch() {
+    if (this.backlight_watch_interval) return; // 已经在跑
+    this.backlight_watch_interval = setInterval(async () => {
+      if (this.backlight_target < 0) {
+        clearInterval(this.backlight_watch_interval);
+        this.backlight_watch_interval = null;
+        return;
+      }
+      try {
+        const output: string = await invoke("execute", {
+          program: "ectool",
+          arguments: ["pwmgetkblight"],
+          reply: true,
+        });
+        const split = output.split(" ");
+        const current_val = Number(split[4]);
+        // 当前实际亮度与目标不一致，强制置回
+        if (current_val !== this.backlight_target) {
+          await invoke("execute", {
+            program: "ectool",
+            arguments: ["pwmsetkblight", this.backlight_target.toString()],
+            reply: false,
+          });
+        }
+        // 更新 UI 显示
+        this.backlight_percentage = current_val.toString();
+        this.percentage = current_val;
+      } catch {
+        // pwmgetkblight 失败（不支持背光的设备），停止轮询
+        clearInterval(this.backlight_watch_interval);
+        this.backlight_watch_interval = null;
+      }
+    }, 1000);
   }
 }
