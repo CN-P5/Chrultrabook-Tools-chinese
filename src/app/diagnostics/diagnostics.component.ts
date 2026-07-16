@@ -28,7 +28,7 @@ export class DiagnosticsComponent implements OnInit {
       console.log(output);
       if (output !== "ec says hello!") {
         this.ectools = true;
-        this.collected_info = "You are missing the ECTOOL Binary";
+        this.collected_info = "缺少 ECTOOL 工具";
       }
     });
 
@@ -41,9 +41,9 @@ export class DiagnosticsComponent implements OnInit {
       if (output[0] !== "cbmem") {
         this.disabled = true;
         if (this.ectools == true) {
-          this.collected_info = "You are missing ECTOOL and CBMEM Binaries";
+          this.collected_info = "缺少 ECTOOL 和 CBMEM 工具";
         } else {
-          this.collected_info = "You are missing the CBMEM Binary";
+          this.collected_info = "缺少 CBMEM 工具";
         }
       }
     });
@@ -53,7 +53,7 @@ export class DiagnosticsComponent implements OnInit {
     this.selected_function = (
       document.getElementById("diagnostic_dropdown") as HTMLInputElement
     ).value;
-    if (this.selected_function !== "Select") {
+    if (this.selected_function !== "请选择") {
       this.collected_info = await invoke("diagnostics", {
         selected: this.selected_function,
       });

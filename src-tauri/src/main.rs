@@ -186,7 +186,7 @@ fn diagnostics(handle: tauri::AppHandle, selected: &str) -> String {
             helper::to_vec_string(vec!["cbi", "get", "10"]),
             true,
         ),
-        _ => "Select An Option".to_string(),
+        _ => "请选择一个选项".to_string(),
     };
     let cleaned: String = output
         .lines()
@@ -300,7 +300,7 @@ fn autostart(app: AppHandle, value: bool) {
 #[tauri::command]
 async fn get_fan_json() -> String {
     let output = local_storage("get", "profiles", "");
-    let default_array = String::from("[{\"id\":0,\"name\":\"Default\",\"array\":[0,10,25,40,60,80,95,100,100,100,100,100,100],\"selected\":true,\"disabled\":true,\"class\":\"transparent\",\"img_class\":\"btn-outline-info\",\"img\":\"\\uF4CB\"},{\"id\":1,\"name\":\"Aggressive\",\"array\":[0,10,40,50,60,90,100,100,100,100,100,100,100],\"selected\":false,\"disabled\":true,\"class\":\"transparent\",\"img_class\":\"btn-outline-info\",\"img\":\"\\uF4CB\"},{\"id\":2,\"name\":\"Quiet\",\"array\":[0,15,20,30,40,55,90,100,100,100,100,100,100],\"selected\":false,\"disabled\":true,\"class\":\"transparent\",\"img_class\":\"btn-outline-info\",\"img\":\"\\uF4CB\"}]");
+    let default_array = String::from("[{\"id\":0,\"name\":\"默认\",\"array\":[0,10,25,40,60,80,95,100,100,100,100,100,100],\"selected\":true,\"disabled\":true,\"class\":\"transparent\",\"img_class\":\"btn-outline-info\",\"img\":\"\\uF4CB\"},{\"id\":1,\"name\":\"激进\",\"array\":[0,10,40,50,60,90,100,100,100,100,100,100,100],\"selected\":false,\"disabled\":true,\"class\":\"transparent\",\"img_class\":\"btn-outline-info\",\"img\":\"\\uF4CB\"},{\"id\":2,\"name\":\"安静\",\"array\":[0,15,20,30,40,55,90,100,100,100,100,100,100],\"selected\":false,\"disabled\":true,\"class\":\"transparent\",\"img_class\":\"btn-outline-info\",\"img\":\"\\uF4CB\"}]");
     if !output.contains("[") {
         default_array
     } else {
@@ -427,16 +427,16 @@ fn main() {
                 window.hide().unwrap();
             }
 
-            let img = IconMenuItemBuilder::new("Chrultrabook Tools")
+            let img = IconMenuItemBuilder::new("Chrultrabook 工具")
                 .id("app")
                 .enabled(false)
                 .icon(Image::from_bytes(include_bytes!("../icons/icon.png")).unwrap())
                 .build(app)
                 .unwrap();
-            let show = MenuItemBuilder::new("Show").id("show").build(app).unwrap();
-            let hide = MenuItemBuilder::new("Hide").id("hide").build(app).unwrap();
-            let quit = MenuItemBuilder::new("Quit").id("quit").build(app).unwrap();
-            let github = MenuItemBuilder::new("Check for Updates")
+            let show = MenuItemBuilder::new("显示").id("show").build(app).unwrap();
+            let hide = MenuItemBuilder::new("隐藏").id("hide").build(app).unwrap();
+            let quit = MenuItemBuilder::new("退出").id("quit").build(app).unwrap();
+            let github = MenuItemBuilder::new("检查更新")
                 .id("github")
                 .build(app)
                 .unwrap();
@@ -474,7 +474,7 @@ fn main() {
                     }
                     _ => {}
                 })
-                .tooltip("Chrultrabook Tools")
+                .tooltip("Chrultrabook 工具")
                 .build(app);
             Ok(())
         })

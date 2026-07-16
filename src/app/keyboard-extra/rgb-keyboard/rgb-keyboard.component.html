@@ -37,10 +37,10 @@
       <div class="row g-2 mb-2">
         <div class="col">
           <select [(ngModel)]="rgbMode" class="form-select form-select-sm">
-            <option value="off">Off</option>
-            <option value="static">Static</option>
-            <option value="flow">Flow</option>
-            <option value="dot">Dot</option>
+            <option value="off">关闭</option>
+            <option value="static">静态</option>
+            <option value="flow">流动</option>
+            <option value="dot">光点</option>
             <!-- @for (profile of customProfiles; track profile.id) {
             <option [value]="profile.id">{{ profile.name }}</option>
             }
@@ -52,7 +52,7 @@
       <div class="row g-2 mb-2">
         <div class="col-12">
           <label class="form-label mb-1 fs-4"
-            >Brightness: {{ brightness }}%</label
+            >亮度: {{ brightness }}%</label
           >
           <input
             type="range"
@@ -68,7 +68,7 @@
       @if (!isCustomMode) {
       <div class="row g-2 mb-2">
         <div class="col-12 col-md-4">
-          <label class="form-label mb-1 fs-4">Red: {{ rgbRed }}</label>
+          <label class="form-label mb-1 fs-4">红: {{ rgbRed }}</label>
           <input
             type="range"
             [(ngModel)]="rgbRed"
@@ -79,7 +79,7 @@
           />
         </div>
         <div class="col-12 col-md-4">
-          <label class="form-label mb-1 fs-4">Green: {{ rgbGreen }}</label>
+          <label class="form-label mb-1 fs-4">绿: {{ rgbGreen }}</label>
           <input
             type="range"
             [(ngModel)]="rgbGreen"
@@ -90,7 +90,7 @@
           />
         </div>
         <div class="col-12 col-md-4">
-          <label class="form-label mb-1 fs-4">Blue: {{ rgbBlue }}</label>
+          <label class="form-label mb-1 fs-4">蓝: {{ rgbBlue }}</label>
           <input
             type="range"
             [(ngModel)]="rgbBlue"
@@ -103,13 +103,13 @@
       </div>
       <div class="row mb-3">
         <div class="col-12">
-          <label for="hexInput" class="form-label fs-4">Hex Code:</label>
+          <label for="hexInput" class="form-label fs-4">十六进制代码:</label>
           <input
             type="text"
             id="hexInput"
             [(ngModel)]="hexCodeInput"
             class="form-control"
-            placeholder="Enter Hex Code"
+            placeholder="输入十六进制代码"
             [disabled]="!rgbEnabled || !options_enabled"
           />
         </div>
@@ -176,7 +176,7 @@
       } -->
       <div class="row mt-4">
         <div class="col">
-          <label class="form-label mb-1 fs-4">Current Preview</label>
+          <label class="form-label mb-1 fs-4">当前预览</label>
           <div
             class="color-preview rounded-3"
             [style.background-color]="rgbColor"
@@ -192,7 +192,7 @@
             (click)="apply()"
             [disabled]="!rgbEnabled && !options_enabled"
           >
-            Apply
+            应用
           </button>
         </div>
       </div>

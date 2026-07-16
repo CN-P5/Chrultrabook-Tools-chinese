@@ -1,5 +1,5 @@
 <div class="text-center p-1 pt-3 pb-3">
-  <h4 class="fs-3">Diagnostics</h4>
+  <h4 class="fs-3">系统诊断</h4>
 </div>
 <div class="container-fluid diagnostics">
   <div class="row diagnostics">
@@ -11,51 +11,51 @@
           id="diagnostic_dropdown"
           #dropdown
         >
-          <option selected>Select</option>
+          <option selected>请选择</option>
           <option value="Boot Timestraps" [disabled]="disabled">
-            Timestraps
+            启动时间戳
           </option>
           <option value="Coreboot Log" [disabled]="disabled">
-            Coreboot Log
+            Coreboot 日志
           </option>
           <option value="Coreboot Extended Log" [disabled]="disabled">
-            Coreboot Extended Log
+            Coreboot 扩展日志
           </option>
           <option value="Battery Information" [disabled]="ectools">
-            Battery Information
+            电池信息
           </option>
           <option value="EC Console Log" [disabled]="ectools">
-            EC Console Log
+            EC 控制台日志
           </option>
           <option value="EC Chip Information" [disabled]="ectools">
-            EC Chip Information
+            EC 芯片信息
           </option>
           <option value="SPI Information" [disabled]="ectools">
-            SPI Information
+            SPI 信息
           </option>
           <option value="EC Protocol Information" [disabled]="ectools">
-            EC Protocol Information
+            EC 协议信息
           </option>
           <option value="Temperature Sensor Information" [disabled]="ectools">
-            Temperature Sensor Information
+            温度传感器信息
           </option>
           <option value="Power Delivery Information" [disabled]="ectools">
-            Power Delivery Information
+            电源传输信息
           </option>
-          <option value="cbi0" [disabled]="ectools">Board Version</option>
+          <option value="cbi0" [disabled]="ectools">主板版本</option>
           <option value="cbi1" [disabled]="ectools">OEM ID</option>
           <option value="cbi2" [disabled]="ectools">SKU ID</option>
-          <option value="cbi3" [disabled]="ectools">DRAM part number</option>
-          <option value="cbi4" [disabled]="ectools">OEM Name</option>
-          <option value="cbi5" [disabled]="ectools">MODEL ID</option>
+          <option value="cbi3" [disabled]="ectools">DRAM 部件号</option>
+          <option value="cbi4" [disabled]="ectools">OEM 名称</option>
+          <option value="cbi5" [disabled]="ectools">型号 ID</option>
           <option value="cbi6" [disabled]="ectools">
-            Firmware Configuration
+            固件配置
           </option>
-          <option value="cbi7" [disabled]="ectools">PCB Vendor</option>
+          <option value="cbi7" [disabled]="ectools">PCB 供应商</option>
           <option value="cbi8" [disabled]="ectools">SSFC</option>
-          <option value="cbi9" [disabled]="ectools">Reword ID</option>
+          <option value="cbi9" [disabled]="ectools">修订 ID</option>
           <option value="cbi10" [disabled]="ectools">
-            Factory Calibration Data
+            工厂校准数据
           </option>
         </select>
         <div class="pt-2">
@@ -63,7 +63,7 @@
             class="btn btn-outline-secondary fs-4 border-0 w-100 h-100 text-start"
             (click)="select()"
           >
-            Generate Report
+            生成报告
           </button>
         </div>
         <div class="pt-2">
@@ -71,7 +71,7 @@
             class="btn btn-outline-secondary fs-4 border-0 w-100 h-100 text-start"
             (click)="save()"
           >
-            Save to Files
+            保存到文件
           </button>
         </div>
       </div>

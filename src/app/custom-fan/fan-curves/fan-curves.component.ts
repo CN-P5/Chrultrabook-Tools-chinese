@@ -98,7 +98,7 @@ export class FanCurvesComponent implements OnInit {
     datasets: [
       {
         data: [0, 10, 25, 40, 60, 80, 95, 100, 100, 100, 100, 100, 100],
-        label: "Fan Speed In Percentage",
+        label: "风扇转速百分比",
         backgroundColor: "rgba(232,72,85,0.1)",
         borderColor: "#FF6694",
         pointBackgroundColor: "#fff",

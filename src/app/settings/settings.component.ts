@@ -162,25 +162,25 @@ export class SettingsComponent implements OnInit {
   options = [
     {
       id: 1,
-      function: "Start Custom Fan Curves On App Startup",
+      function: "启动时加载自定义风扇曲线",
       answer: false,
       disabled: false,
     },
     {
       id: 2,
-      function: "Main Window Minimizes To Tray On Exit",
+      function: "关闭主窗口时最小化到托盘",
       answer: false,
       disabled: false,
     },
     {
       id: 3,
-      function: "Start App in System Tray",
+      function: "启动时最小化到系统托盘",
       answer: false,
       disabled: false,
     },
     {
       id: 4,
-      function: "Start App On Boot",
+      function: "开机自启动",
       answer: false,
       disabled: false,
     },
@@ -264,7 +264,7 @@ export class SettingsComponent implements OnInit {
 
   async confirmResetDialog(): Promise<boolean> {
     return confirm(
-      "Are you sure you want to reset the app? This will delete all app data and close the app."
+      "确定要重置应用吗？这将删除所有应用数据并关闭应用。"
     );
   }
   confirmReset() {

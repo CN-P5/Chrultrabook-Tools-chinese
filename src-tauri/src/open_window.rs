@@ -18,7 +18,7 @@ pub async fn new_window(
                 tauri::WebviewUrl::App(angular_path.parse().unwrap()),
             )
             .inner_size(width, height)
-            .title(label)
+            .title(&label.replace("-", " "))
             .resizable(resizeable)
             .maximizable(resizeable)
             .build()

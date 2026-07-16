@@ -134,7 +134,7 @@ updateConfigField(rowIndex: number, field: string, value: any): void {
 }
 
   resetToCurrentConfig(): void {
-    if (confirm("Reset all keys to previous save state?")) {
+    if (confirm("确定将所有按键重置为上次保存的状态？")) {
       this.fullConfig = null;
       this.current_remap = [];
       this.getRemappedKeys(false);
@@ -143,7 +143,7 @@ updateConfigField(rowIndex: number, field: string, value: any): void {
   }
 
   resetToOriginalConfig(): void {
-    if (confirm("Reset all keys to original remap state?")) {
+    if (confirm("确定将所有按键重置为原始映射状态？")) {
       this.fullConfig = null;
       this.current_remap = [];
       this.getRemappedKeys(true);

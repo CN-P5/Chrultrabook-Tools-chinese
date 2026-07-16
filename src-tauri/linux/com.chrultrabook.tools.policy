@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <policyconfig>
   <action id="com.chrultrabook.tools.run">
-    <description>Run Chrultrabook Tools as Administrator</description>
-    <message>Authentication is required to run Chrultrabook Tools with elevated privileges.</message>
+    <description>以管理员身份运行 Chrultrabook 工具</description>
+    <message>需要身份验证才能以提升的权限运行 Chrultrabook 工具。</message>
     <icon_name>chrultrabook-tools</icon_name>
 
     <defaults>

@@ -1,6 +1,6 @@
 [Desktop Entry]
-Name=Chrultrabook Tools
-Comment=Chrultrabook Hardware Controller
+Name=Chrultrabook 工具
+Comment=Chrultrabook 硬件控制器
 Exec=sh -c 'xhost +SI:localuser:root 2>/dev/null; pkexec env DISPLAY=$DISPLAY XAUTHORITY=$XAUTHORITY XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR /usr/bin/chrultrabook-tools-root'
 Icon=chrultrabook-tools
 Terminal=false

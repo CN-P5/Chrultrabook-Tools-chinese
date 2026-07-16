@@ -12,8 +12,8 @@ import { invoke } from "@tauri-apps/api/core";
 })
 export class FanDataComponent {
   fan_service: FanService = inject(FanService);
-  button_label: string = "Collect Data";
-  data_label: string = "Show All Data";
+  button_label: string = "采集数据";
+  data_label: string = "显示全部数据";
   label: number = 0;
   interval: any;
   tiny_cpu: any = [];
@@ -30,14 +30,14 @@ export class FanDataComponent {
     const time = Number(
       (document.getElementById("time") as HTMLInputElement).value
     );
-    if (this.button_label == "Collect Data") {
-      this.button_label = "Stop Collect";
+    if (this.button_label == "采集数据") {
+      this.button_label = "停止采集";
       this.interval = setInterval(async () => {
         this.showData(time);
       }, time);
     } else {
       this.label = 0;
-      this.button_label = "Collect Data";
+      this.button_label = "采集数据";
       clearInterval(this.interval);
     }
   }
@@ -62,7 +62,7 @@ export class FanDataComponent {
     this.data_cpu = [];
     this.data_rpm = [];
     this.total_label = [];
-    if (this.data_label == "Show All Data") {
+    if (this.data_label == "显示全部数据") {
       this.smallData();
     } else {
       this.allData();
@@ -71,11 +71,11 @@ export class FanDataComponent {
   }
 
   retrieveCollectedData() {
-    if (this.data_label == "Show All Data") {
-      this.data_label = "Show Last 10";
+    if (this.data_label == "显示全部数据") {
+      this.data_label = "显示最近10条";
       this.allData();
     } else {
-      this.data_label = "Show All Data";
+      this.data_label = "显示全部数据";
       this.smallData();
     }
     this.updateChart();
@@ -119,7 +119,7 @@ export class FanDataComponent {
     datasets: [
       {
         data: [],
-        label: "CPU Temperatures in Celsius",
+        label: "CPU 温度 (摄氏度)",
         backgroundColor: "rgba(232,72,85,0.1)",
         borderColor: "#FF6694",
         pointBackgroundColor: "#fff",
@@ -162,7 +162,7 @@ export class FanDataComponent {
     datasets: [
       {
         data: [],
-        label: "Fan Speed in RPM",
+        label: "风扇转速 (RPM)",
         backgroundColor: "rgba(232,72,85,0.1)",
         borderColor: "#FF6694",
         pointBackgroundColor: "#fff",

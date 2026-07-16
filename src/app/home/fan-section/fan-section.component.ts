@@ -11,7 +11,7 @@ import { invoke } from "@tauri-apps/api/core";
   providers: [FanService],
 })
 export class FanSectionComponent implements OnInit {
-  selected_mode: string = "N/A";
+  selected_mode: string = "无";
   temp: number = 0;
   fan_exists: boolean = true;
   disabled_class: string = "disable";
@@ -28,7 +28,7 @@ export class FanSectionComponent implements OnInit {
   custom_active: string = "";
 
   active_class: string = "";
-  extension: string = "N/A";
+  extension: string = "无";
   interval: any;
   fan_array: any;
 
@@ -66,7 +66,7 @@ export class FanSectionComponent implements OnInit {
           if (typeof event === "string") {
             if (event == "") {
               this.auto_active = "active";
-              this.selected_mode = "Auto";
+              this.selected_mode = "自动";
               this.fan_auto();
             } else {
               let output = JSON.parse(event);
@@ -78,7 +78,7 @@ export class FanSectionComponent implements OnInit {
                 this.apply_interval();
               } else {
                 this.auto_active = "active";
-                this.selected_mode = "Auto";
+                this.selected_mode = "自动";
                 this.fan_auto();
               }
             }
@@ -153,7 +153,7 @@ export class FanSectionComponent implements OnInit {
       reply: false,
     });
     clearInterval(this.interval);
-    this.selected_mode = "Auto";
+    this.selected_mode = "自动";
     this.switchSelected();
     this.auto_active = "active";
   }
@@ -164,7 +164,7 @@ export class FanSectionComponent implements OnInit {
       reply: false,
     });
     clearInterval(this.interval);
-    this.selected_mode = "Off";
+    this.selected_mode = "关闭";
     this.switchSelected();
     this.off_active = "active";
   }
@@ -175,7 +175,7 @@ export class FanSectionComponent implements OnInit {
       reply: false,
     });
     clearInterval(this.interval);
-    this.selected_mode = "Max";
+    this.selected_mode = "最大";
     this.switchSelected();
     this.max_active = "active";
   }

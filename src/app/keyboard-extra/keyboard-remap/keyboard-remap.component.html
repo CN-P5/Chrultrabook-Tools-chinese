@@ -6,16 +6,16 @@
           <div class="text-start d-flex flex-wrap gap-4 text-white">
             <span class="fw-normal">
               <span class="fw-normal">NoDetect</span>
-              <small class="text-white opacity-75"> - No detection</small>
+              <small class="text-white opacity-75"> - 不检测</small>
             </span>
             <span class="fw-normal">
               <span class="fw-normal text-success">Enforce</span>
-              <small class="text-white opacity-75"> - Must be pressed</small>
+              <small class="text-white opacity-75"> - 强制按下</small>
             </span>
             <span class="fw-normal">
               <span class="fw-normal text-danger">EnforceNot</span>
               <small class="text-white opacity-75">
-                - Must not be pressed</small
+                - 强制不按</small
               >
             </span>
           </div>
@@ -26,21 +26,21 @@
               (click)="resetToOriginalConfig()"
               [disabled]="linux"
             >
-              Hard Reset
+              硬重置
             </button>
             <button
               class="btn btn-outline-warning btn-sm"
               (click)="resetToCurrentConfig()"
               [disabled]="linux"
             >
-              Soft Reset
+              软重置
             </button>
             <button
               class="btn btn-outline-success btn-sm"
               (click)="exportConfigJSON()"
               [disabled]="linux"
             >
-              Apply Remap
+              应用重映射
             </button>
           </div>
         </div>
@@ -61,16 +61,16 @@
                   style="background: rgba(33, 37, 41, 0.95); z-index: 1020"
                 >
                   <tr>
-                    <th class="text-center fw-normal py-3">Index</th>
-                    <th class="text-center fw-normal py-3">Original Key</th>
-                    <th class="text-center fw-normal py-3">Left Ctrl</th>
-                    <th class="text-center fw-normal py-3">Left Alt</th>
-                    <th class="text-center fw-normal py-3">Search</th>
-                    <th class="text-center fw-normal py-3">Assistant</th>
-                    <th class="text-center fw-normal py-3">Left Shift</th>
-                    <th class="text-center fw-normal py-3">Right Ctrl</th>
-                    <th class="text-center fw-normal py-3">Right Alt</th>
-                    <th class="text-center fw-normal py-3">Right Shift</th>
+                    <th class="text-center fw-normal py-3">索引</th>
+                    <th class="text-center fw-normal py-3">原始按键</th>
+                    <th class="text-center fw-normal py-3">左 Ctrl</th>
+                    <th class="text-center fw-normal py-3">左 Alt</th>
+                    <th class="text-center fw-normal py-3">搜索键</th>
+                    <th class="text-center fw-normal py-3">助手键</th>
+                    <th class="text-center fw-normal py-3">左 Shift</th>
+                    <th class="text-center fw-normal py-3">右 Ctrl</th>
+                    <th class="text-center fw-normal py-3">右 Alt</th>
+                    <th class="text-center fw-normal py-3">右 Shift</th>
                     <th class="text-center fw-normal py-3">Vivaldi→Fn</th>
                   </tr>
                 </thead>

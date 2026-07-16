@@ -21,11 +21,11 @@ export class ActivityLightSectionComponent implements OnInit {
     });
   }
 
-  activity_light_color: string = "N/A";
+  activity_light_color: string = "无";
   update_color(event: MouseEvent) {
     const selected_color = (event.target as HTMLInputElement).value;
-    if (selected_color === "Select A Color") {
-      this.activity_light_color = "Off";
+    if (selected_color === "选择颜色") {
+      this.activity_light_color = "关闭";
       invoke("change_activity_light", { selected: "Black" });
     } else {
       this.activity_light_color = selected_color;

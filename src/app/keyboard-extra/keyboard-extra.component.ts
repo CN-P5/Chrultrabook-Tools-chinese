@@ -13,7 +13,7 @@ export class KeyboardExtraComponent {
   remap: string = "active";
   rgb_class: string = "";
 
-  current_title: string = "Keyboard Remapping";
+  current_title: string = "键盘重映射";
   current_img: string = "../../assets/keyboard/keyboard.svg";
 
   rgb_enabled: boolean = false;
@@ -46,14 +46,14 @@ export class KeyboardExtraComponent {
   keyboard_remap() {
     this.removeActive();
     this.remap = "active";
-    this.current_title = "Keyboard Remapping";
+    this.current_title = "键盘重映射";
     this.current_img = "../../assets/keyboard/keyboard.svg";
   }
 
   rgb() {
     this.removeActive();
     this.rgb_class = "active";
-    this.current_title = "RGB Lighting Control";
+    this.current_title = "RGB 灯光控制";
     this.current_img = "../../assets/activity_light/activity.svg";
   }
 }
