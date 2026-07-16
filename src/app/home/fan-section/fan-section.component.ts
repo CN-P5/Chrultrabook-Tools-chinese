@@ -86,7 +86,7 @@ export class FanSectionComponent implements OnInit {
           }
         });
 
-        setInterval(this.get_fan_rpm, 1000);
+        setInterval(this.get_fan_rpm, 5000);
         this.button = "border-0";
       }
       invoke("local_storage", {
@@ -104,7 +104,7 @@ export class FanSectionComponent implements OnInit {
     //starts the interval of reading the cpu temps
     setInterval(() => {
       this.get_cpu_temp();
-    }, 1000);
+    }, 5000);
 
     //listens to the data outputted by rust
     const appWebview = getCurrentWebviewWindow();
@@ -189,7 +189,7 @@ export class FanSectionComponent implements OnInit {
     clearInterval(this.interval);
     this.interval = setInterval(async () => {
       invoke("set_custom_fan", { temp: this.temp, array: this.fan_array });
-    }, 1000);
+    }, 5000);
   }
 
   open_fan_custom_window() {
