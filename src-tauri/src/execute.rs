@@ -4,10 +4,27 @@ use tauri_plugin_shell::ShellExt;
 //location of ectool excuteable
 #[cfg(target_os = "linux")]
 const ECTOOL: &str = "ectool";
-#[cfg(windows)]
-const ECTOOL: &str = "C:\\Program Files\\crosec\\ectool";
 #[cfg(target_os = "macos")]
 const ECTOOL: &str = "/usr/local/bin/ectool";
+
+// Windows: 优先检测程序自身目录下的 ectool.exe，找不到则回退到默认安装位置
+#[cfg(windows)]
+fn ectool_path() -> &'static str {
+    use std::sync::OnceLock;
+    static PATH: OnceLock<String> = OnceLock::new();
+    PATH.get_or_init(|| {
+        if let Ok(exe_path) = std::env::current_exe() {
+            if let Some(exe_dir) = exe_path.parent() {
+                let local_ectool = exe_dir.join("ectool.exe");
+                if local_ectool.exists() {
+                    return local_ectool.to_string_lossy().to_string();
+                }
+            }
+        }
+        "C:\\Program Files\\crosec\\ectool.exe".to_string()
+    })
+    .as_str()
+}
 
 //location of cbmem excuteable
 #[cfg(target_os = "linux")]
@@ -61,7 +78,21 @@ pub fn execute_relay(
     arguments: Vec<String>,
     reply: bool,
 ) -> String {
-    let program = match wanted_program {
+    let program: &str;
+    #[cfg(windows)]
+    {
+        // Windows 下动态解析 ectool 路径（优先同目录，其次 Program Files）
+        if wanted_program == "ectool" {
+            // ponytail: OnceLock 确保只解析一次
+            let s = ectool_path();
+            return tauri::async_runtime::block_on(async {
+                execute(&handle, s, arguments, reply).await
+            })
+            .unwrap_or_else(|e| e);
+        }
+    }
+    program = match wanted_program {
+        #[cfg(not(windows))]
         "ectool" => ECTOOL,
         "cbmem" => CBMEM,
         "wmic" | "cat" => GETSYSINFO,
