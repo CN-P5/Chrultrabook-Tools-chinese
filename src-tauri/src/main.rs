@@ -237,17 +237,18 @@ fn get_temps(handle: tauri::AppHandle) -> u16 {
 fn boardname(handle: tauri::AppHandle) -> String {
     #[cfg(windows)]
     {
-        execute::execute_relay(
+        let raw = execute::execute_relay(
             handle,
             "wmic",
             helper::to_vec_string(vec!["baseboard", "get", "Product"]),
             true,
-        )
-        .trim()
-        .split("\n")
-        .map(|x| x.to_string())
-        .collect::<Vec<String>>()[2]
-            .clone()
+        );
+        raw.trim()
+            .split('\n')
+            .map(|x| x.to_string())
+            .nth(2)
+            .map(|x| x.trim().to_string())
+            .unwrap_or_else(|| String::from("unknown"))
     }
     #[cfg(target_os = "linux")]
     {
