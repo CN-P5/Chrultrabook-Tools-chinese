@@ -1,4 +1,5 @@
-# Chrultrabook Tools
+# Chrultrabook Tools 中文版
+> 全部界面翻译为中文，降低温度检测和散热风扇调速频率、窗口自动记忆大小、键盘灯自动检测
 
 <img src="https://img.shields.io/github/downloads/Death7654/Chrultrabook-Controller/total" alt="shields">&nbsp;&nbsp;
 <img src="https://img.shields.io/github/forks/Death7654/Chrultrabook-Controller?style=social" alt="shields">&nbsp;&nbsp;
